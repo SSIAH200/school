@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management - Admin</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="admin-dashboard">
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="profile-section">
+                <div class="profile-image">
+                    <img src="admin-avatar.png" alt="Admin Profile">
+                </div>
+                <h3 class="admin-name">Admin Panel</h3>
+            </div>
+            <ul class="nav-links">
+                <li><a href="admin.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li class="active"><a href="admin-students.html"><i class="fas fa-users"></i> Students</a></li>
+                <li><a href="admin-messages.html"><i class="fas fa-envelope"></i> Messages</a></li>
+                <li><a href="admin-timetable.html"><i class="fas fa-calendar"></i> Timetable</a></li>
+                <li><a href="admin-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+            <div class="logout-section">
+                <a href="index.html" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="search-bar">
+                    <input type="text" id="studentSearch" placeholder="Search students...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <button id="addStudentBtn" class="action-btn">
+                    <i class="fas fa-plus"></i> Add New Student
+                </button>
+            </div>
+
+            <div class="student-management">
+                <div class="filters">
+                    <select id="courseFilter">
+                        <option value="">All Courses</option>
+                        <option value="CS">Computer Science</option>
+                        <option value="ENG">Engineering</option>
+                        <option value="BUS">Business</option>
+                    </select>
+                    <select id="yearFilter">
+                        <option value="">All Years</option>
+                        <option value="1">Year 1</option>
+                        <option value="2">Year 2</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="student-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Year</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Student Modal -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Add New Student</h2>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="studentName">Full Name</label>
+                    <input type="text" id="studentName" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentEmail">Email</label>
+                    <input type="email" id="studentEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentCourse">Course</label>
+                    <select id="studentCourse" required>
+                        <option value="CS">Computer Science</option>
+                        <option value="ENG">Engineering</option>
+                        <option value="BUS">Business</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="studentYear">Year</label>
+                    <select id="studentYear" required>
+                        <option value="1">Year 1</option>
+                        <option value="2">Year 2</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="studentStatus">Status</label>
+                    <select id="studentStatus" required>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <button type="submit" class="action-btn">Save Student</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin-students.js"></script>
+</body>
+</html>

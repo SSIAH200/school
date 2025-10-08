@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+ 
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        // Check if admin is logged in
+        if (!sessionStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'admin-login.html';
+        }
+    </script>
+</head>
+<body class="admin-dashboard">
+    <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="profile-section">
+                <div class="profile-image">
+                    <img src="admin-avatar.png" alt="Admin Profile">
+                </div>
+                <h3 class="admin-name">Admin Panel</h3>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="admin.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="admin-students.html"><i class="fas fa-users"></i> Students</a></li>
+                <li><a href="admin-messages.html"><i class="fas fa-envelope"></i> Messages</a></li>
+                <li><a href="admin-timetable.html"><i class="fas fa-calendar"></i> Timetable</a></li>
+                <li><a href="admin-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+            <div class="logout-section">
+                <a href="index.html" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="notification-bell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">0</span>
+                </div>
+            </div>
+
+            <div class="admin-overview">
+                <h1>Admin Dashboard</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon students">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Students</h3>
+                            <p id="totalStudents">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon courses">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Active Courses</h3>
+                            <p id="activeCourses">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon messages">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>New Messages</h3>
+                            <p id="newMessages">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon notifications">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Notifications</h3>
+                            <p id="activeNotifications">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="action-grid">
+                        <button class="action-btn" onclick="location.href='admin-students.html'">
+                            <i class="fas fa-user-plus"></i>
+                            Add New Student
+                        </button>
+                        <button class="action-btn" onclick="location.href='admin-timetable.html'">
+                            <i class="fas fa-calendar-plus"></i>
+                            Create Timetable
+                        </button>
+                        <button class="action-btn" onclick="location.href='admin-messages.html'">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Announcement
+                        </button>
+                        <button class="action-btn" onclick="showNotificationModal()">
+                            <i class="fas fa-bell"></i>
+                            Push Notification
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-sections">
+                    <div class="recent-activity">
+                        <h2>Recent Activity</h2>
+                        <div class="activity-list" id="activityList">
+                            <!-- Activity items will be added dynamically -->
+                        </div>
+                    </div>
+                    <div class="system-status">
+                        <h2>System Status</h2>
+                        <div class="status-list">
+                            <div class="status-item">
+                                <span class="status-label">Database</span>
+                                <span class="status-badge online">Online</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">API Services</span>
+                                <span class="status-badge online">Online</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Storage</span>
+                                <span class="status-badge warning">80% Used</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-distribution-section">
+                    <h2>Course Distribution</h2>
+                    <form id="courseDistributionForm" onsubmit="event.preventDefault(); distributeCoursesToStudents();">
+                        <div class="form-group">
+                            <label for="departmentSelect">Select Department:</label>
+                            <select id="departmentSelect" required>
+                                <option value="">Select Department</option>
+                                <option value="computer_science">Computer Science</option>
+                                <option value="engineering">Engineering</option>
+                                <!-- Add more departments as needed -->
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="levelSelect">Select Level:</label>
+                            <select id="levelSelect" required>
+                                <option value="">Select Level</option>
+                                <option value="100">100 Level</option>
+                                <option value="200">200 Level</option>
+                                <option value="300">300 Level</option>
+                                <option value="400">400 Level</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Select Courses:</label>
+                            <div id="coursesList">
+                                <!-- Courses will be loaded dynamically -->
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Distribute Courses</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Send Notification</h2>
+                <button type="button" class="close-btn" onclick="hideModal('notificationModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="notificationForm">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="notificationTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="notificationMessage" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Target Group</label>
+                    <select id="notificationTarget" required>
+                        <option value="all">All Students</option>
+                        <option value="cs">Computer Science</option>
+                        <option value="eng">Engineering</option>
+                        <option value="bus">Business</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="action-btn">Send Notification</button>
+                    <button type="button" class="secondary-btn" onclick="hideModal('notificationModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        document.querySelector('.logout-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            sessionStorage.removeItem('adminLoggedIn');
+            window.location.href = 'admin-login.html';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+.course-distribution-section {
+    margin: 20px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.course-distribution-section .form-group {
+    margin-bottom: 15px;
+}
+
+#coursesList {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.course-checkbox {
+    margin: 5px;
+}
